@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CPC Study Path</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;700&display=swap">
+<style>
+/* VOICE: a patient, encouraging coach for an adult learner studying a few hours a week.
+   IDEA: a coding manual's tabbed sections; each stage is a coloured book tab.
+   PICTURE: the five-stage path to the CPC as a row of thick book tabs with progress.
+   COLOUR and TYPE: warm white page, deep teal-blue for sections, coral for locks; Public Sans with Plex Mono for codes.
+   LAYOUT: top bar navigation; one column up to 860px; big tap targets for phone use. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fcfbf8,#111417);--surface:light-dark(#ffffff,#181c21);--surface2:light-dark(#edf3f4,#1f272c);
+ --ink:light-dark(#152027,#e6edf0);--muted:light-dark(#566770,#9aabb3);--line:light-dark(#dde5e8,#29343b);
+ --main:light-dark(#0f5f73,#6fc8dd);--main-ink:light-dark(#ffffff,#06222a);--main-soft:light-dark(#e2f0f3,#15323a);
+ --red:light-dark(#c8401f,#ff8a6e);--red-soft:light-dark(#fbe7e1,#3a1d17);--ok:light-dark(#1f7a4d,#5fd39a);--ok-soft:light-dark(#e1f3ea,#15301f);
+ --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;--sans:"Public Sans","Segoe UI",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--main)}
+:focus-visible{outline:2px solid var(--main);outline-offset:2px;border-radius:6px}
+h1,h2,h3{margin:0;line-height:1.12;text-wrap:balance}
+code{font:500 15px var(--mono);background:var(--surface2);padding:1px 6px;border-radius:5px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:center;padding:10px max(4vw,16px);overflow-x:auto}
+.top b{font-weight:800;white-space:nowrap;flex:none}
+.top nav{display:flex;gap:4px;flex:none}
+.top nav button{flex:none;min-height:44px;border:0;background:none;border-radius:10px;padding:8px 12px;font-weight:600;color:var(--muted);white-space:nowrap}
+.top nav button[aria-current=page]{background:var(--main);color:var(--main-ink)}
+.main{padding:26px max(4vw,16px) 64px}.inner{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.title{font-size:clamp(32px,5vw,46px);font-weight:800;letter-spacing:-.02em}
+.lead{color:var(--muted);margin:8px 0 0;max-width:62ch}
+.stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.stg{border-radius:12px 12px 4px 4px;padding:12px 10px 14px;background:var(--surface2);border-top:6px solid var(--line)}
+.stg.cur{border-top-color:var(--main);background:var(--main-soft)}.stg.done{border-top-color:var(--ok)}
+.stg b{display:block;font:700 13px var(--mono);color:var(--muted)}.stg h3{font-size:15px;margin:4px 0}.stg p{margin:0;font-size:13px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font:800 28px/1.1 var(--sans);font-variant-numeric:tabular-nums}.stat span{font-size:14px;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px clamp(16px,3vw,26px)}
+h2.sec{font-size:22px;font-weight:800}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;text-align:left}
+.item.cur{border-left-color:var(--main)}.item.done{border-left-color:var(--ok)}.item.lock{opacity:.7}
+.item h3{font-size:17px}.item p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.stamp{font:700 12px/1 var(--mono);padding:6px 9px;border:2px solid currentColor;border-radius:6px;white-space:nowrap}
+.stamp.ok{color:var(--ok)}.stamp.cur{color:var(--main)}.stamp.lock{color:var(--red)}
+.btn{min-height:44px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 16px;font-weight:600}
+.btn.primary{background:var(--main);border-color:var(--main);color:var(--main-ink)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.article h2{font-size:22px;font-weight:800;margin:28px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
+.article h2:first-child{border-top:0;margin-top:6px}
+.article p,.article li{max-width:68ch}.article ul,.article ol{padding-left:22px}.article li{margin:4px 0}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:16px}th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--surface2);font-weight:700}tr:last-child td{border-bottom:0}
+.box{border-radius:12px;padding:14px 16px;margin:14px 0}.box b.k{display:block;font-size:14px;margin-bottom:4px}
+.ex{background:var(--surface2)}.tip{background:var(--ok-soft)}
+.obj{background:var(--main-soft);border-radius:12px;padding:12px 16px}.obj ul{margin:6px 0 0}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;background:var(--surface)}
+.q p.s{font-weight:600;margin:0 0 10px}.opts{display:flex;flex-direction:column;gap:8px}
+.opt{min-height:48px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}.opt.wrong{border-color:var(--red);background:var(--red-soft)}
+.why{margin:10px 0 0;font-size:15px;color:var(--muted)}
+.flash{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.fc{min-height:120px;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px;text-align:left}
+.fc b{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}.fc.flip{background:var(--main-soft)}
+.lockbox{background:var(--red-soft);border-radius:14px;padding:18px}
+.score{font:800 34px/1 var(--sans)}
+.search{width:100%;min-height:48px;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface)}
+.term{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px}.term p{margin:4px 0 0;font-size:15px}
+textarea{width:100%;min-height:90px;font:14px var(--mono);border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--surface)}
+.note{font-size:14px;color:var(--muted)}
+@media(max-width:600px){.stages{grid-template-columns:1fr 1fr}.stg:last-child{grid-column:span 2}table{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){.fc{transition:background .2s}}
+</style>
+</head>
+<body>
+<div class="top"><b>CPC Study Path</b><nav id="nav"></nav></div>
+<main class="main"><div class="inner" id="view"></div></main>
+<script>
+{
+const START=new Date(2026,11,7); // Mon Dec 7, 2026
+const EXAM=new Date(2027,9,15);
+const STAGES=[
+ ["Stage 1","Foundations","Weeks 1–4 · Dec","Medical terminology and anatomy",1,4],
+ ["Stage 2","ICD-10-CM","Weeks 5–17 · Jan–Apr","Official guidelines and diagnosis chapters",5,17],
+ ["Stage 3","CPT and HCPCS","Weeks 18–34 · Apr–Jul","E/M, surgery by body system, radiology, lab, medicine, modifiers",18,34],
+ ["Stage 4","Compliance and cases","Weeks 35–39 · Aug","Billing rules, NCCI, coding cases",35,39],
+ ["Stage 5","CPC practice exams","Weeks 40–47 · Sep–Oct","Timed mock exams and review",40,47]
+];
+const WEEKS={1:["Medical words and the body map","How medical terms are built, the procedure suffixes coders rely on, and the directions and regions of the body."],
+ 2:["Skin, muscles and bones","Integumentary and musculoskeletal terms and anatomy."],3:["Heart, lungs and blood","Cardiovascular, respiratory and blood terms and anatomy."],4:["Digestive, urinary and reproductive","Terms and anatomy, plus a Stage 1 review."]};
+const fmt=d=>d.toLocaleDateString("en-US",{month:"short",day:"numeric"});
+const wkDate=w=>{const d=new Date(START);d.setDate(d.getDate()+(w-1)*7);return d};
+
+const L=[
+{id:"w1s1",w:1,n:1,title:"How medical words are built",min:60,
+obj:["Split a medical term into prefix, root and suffix","Know when to use the combining vowel","Decode 20 common body-part roots"],
+body:`<h2>Four building blocks</h2>
+<div class="scroll"><table><thead><tr><th>Part</th><th>What it does</th><th>Example</th></tr></thead><tbody>
+<tr><td>Word root</td><td>The main meaning, usually a body part</td><td><code>gastr</code> = stomach</td></tr>
+<tr><td>Combining vowel</td><td>Usually <code>o</code>; links parts so the word is easy to say</td><td><code>gastr/o</code></td></tr>
+<tr><td>Prefix</td><td>Goes at the start; adds where, when, how many or how much</td><td><code>hyper-</code> = above normal</td></tr>
+<tr><td>Suffix</td><td>Goes at the end; tells you the condition or the procedure</td><td><code>-itis</code> = inflammation</td></tr>
+</tbody></table></div>
+<p>Read a term from the <b>suffix</b> first, then the beginning, then the middle. <i>Gastritis</i>: -itis (inflammation) of gastr (stomach) = inflammation of the stomach.</p>
+<h2>The combining vowel rule</h2>
+<ul><li>Keep the <code>o</code> when the suffix starts with a consonant: gastr/o + -scopy = <b>gastroscopy</b>.</li>
+<li>Drop it when the suffix starts with a vowel: gastr/o + -itis = <b>gastritis</b> (not "gastroitis").</li>
+<li>Keep it between two roots, even before a vowel: gastr/o + enter/o + -itis = <b>gastroenteritis</b>.</li></ul>
+<h2>20 roots you'll see every week</h2>
+<div class="scroll"><table><thead><tr><th>Root</th><th>Meaning</th><th>Root</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>dermat/o</code></td><td>skin</td><td><code>cardi/o</code></td><td>heart</td></tr>
+<tr><td><code>gastr/o</code></td><td>stomach</td><td><code>hepat/o</code></td><td>liver</td></tr>
+<tr><td><code>nephr/o</code>, <code>ren/o</code></td><td>kidney</td><td><code>oste/o</code></td><td>bone</td></tr>
+<tr><td><code>arthr/o</code></td><td>joint</td><td><code>my/o</code></td><td>muscle</td></tr>
+<tr><td><code>neur/o</code></td><td>nerve</td><td><code>pneum/o</code>, <code>pulmon/o</code></td><td>lung</td></tr>
+<tr><td><code>hem/o</code>, <code>hemat/o</code></td><td>blood</td><td><code>mamm/o</code>, <code>mast/o</code></td><td>breast</td></tr>
+<tr><td><code>cyst/o</code></td><td>urinary bladder</td><td><code>col/o</code></td><td>colon</td></tr>
+<tr><td><code>encephal/o</code></td><td>brain</td><td><code>ophthalm/o</code></td><td>eye</td></tr>
+<tr><td><code>ot/o</code></td><td>ear</td><td><code>rhin/o</code></td><td>nose</td></tr>
+<tr><td><code>lapar/o</code></td><td>abdominal wall</td><td><code>chol/e</code></td><td>bile, gall</td></tr>
+</tbody></table></div>
+<h2>Prefixes worth memorizing now</h2>
+<p><code>hyper-</code> above normal · <code>hypo-</code> below normal · <code>tachy-</code> fast · <code>brady-</code> slow · <code>sub-</code> under · <code>intra-</code> within · <code>peri-</code> around · <code>endo-</code> inside · <code>epi-</code> upon · <code>dys-</code> difficult or painful · <code>a-</code>/<code>an-</code> without · <code>bi-</code> two · <code>pre-</code> before · <code>post-</code> after</p>
+<div class="box ex"><b class="k">Try it</b><i>Bradycardia</i> = brady (slow) + cardi (heart) + -ia (condition) = a slow heart rate. <i>Subcutaneous</i> = sub (under) + cutane (skin) + -ous (pertaining to) = under the skin.</div>
+<div class="box tip"><b class="k">Why this matters for the CPC</b>The exam has questions on terminology and anatomy, and every coding question assumes you can read the doctor's note. Decoding words quickly saves minutes on a 4-hour exam.</div>`,
+quiz:[{q:"In 'nephritis', which part tells you it's an inflammation?",o:["nephr","-itis","o","There is no suffix"],a:1,why:"-itis means inflammation; nephr is the kidney."},
+{q:"Which spelling is correct?",o:["arthroitis","arthritis","arthr-itis","arthoritis"],a:1,why:"Drop the combining vowel before a suffix that starts with a vowel."},
+{q:"'Hypoglycemia' means:",o:["High blood sugar","Low blood sugar","Fast heart","Blood in urine"],a:1,why:"hypo- below normal, glyc sugar, -emia blood condition."},
+{q:"'Mamm/o' refers to the:",o:["Mother","Breast","Muscle","Mouth"],a:1,why:"mamm/o and mast/o both mean breast."}],
+cards:[["dermat/o","skin"],["hepat/o","liver"],["nephr/o","kidney"],["arthr/o","joint"],["tachy-","fast"],["peri-","around"]]},
+
+{id:"w1s2",w:1,n:2,title:"Suffixes that name the procedure",min:60,
+obj:["Tell procedure suffixes apart (-ectomy, -otomy, -ostomy, -plasty...)","Recognize diagnosis suffixes (-itis, -oma, -megaly...)","Decode a full procedure name from an operative note"],
+body:`<h2>Procedure suffixes</h2>
+<div class="scroll"><table><thead><tr><th>Suffix</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>-ectomy</code></td><td>surgical removal</td><td>appendectomy: removal of the appendix</td></tr>
+<tr><td><code>-otomy</code></td><td>cutting into, incision</td><td>tracheotomy: incision into the trachea</td></tr>
+<tr><td><code>-ostomy</code></td><td>creating a new opening</td><td>colostomy: opening from the colon to the skin</td></tr>
+<tr><td><code>-plasty</code></td><td>surgical repair or reconstruction</td><td>mammoplasty: reshaping of the breast</td></tr>
+<tr><td><code>-scopy</code></td><td>looking inside with a scope</td><td>colonoscopy</td></tr>
+<tr><td><code>-centesis</code></td><td>puncture to remove fluid</td><td>arthrocentesis: draining fluid from a joint</td></tr>
+<tr><td><code>-rrhaphy</code></td><td>suturing</td><td>herniorrhaphy: suture repair of a hernia</td></tr>
+<tr><td><code>-pexy</code></td><td>fixing in place</td><td>mastopexy: breast lift</td></tr>
+<tr><td><code>-desis</code></td><td>fusion, binding</td><td>arthrodesis: joint fusion</td></tr>
+<tr><td><code>-tripsy</code></td><td>crushing</td><td>lithotripsy: crushing a stone</td></tr>
+</tbody></table></div>
+<div class="box ex"><b class="k">Don't mix these up</b>-otomy (cut into) · -ostomy (make an opening that stays) · -ectomy (take it out). One letter changes the whole code.</div>
+<h2>Diagnosis suffixes</h2>
+<p><code>-itis</code> inflammation · <code>-oma</code> tumor or mass · <code>-algia</code> pain · <code>-megaly</code> enlargement · <code>-osis</code> abnormal condition · <code>-emia</code> blood condition · <code>-pathy</code> disease · <code>-plasia</code> formation or growth · <code>-rrhea</code> flow or discharge · <code>-penia</code> deficiency</p>
+<h2>Decoding a real procedure name</h2>
+<p><b>Laparoscopic cholecystectomy:</b> lapar/o (abdominal wall) + -scopic (with a scope) · chole (bile) + cyst (bladder, sac) + -ectomy (removal). Removal of the gallbladder through small openings with a scope.</p>
+<div class="box tip"><b class="k">Why this matters for coding</b>The CPT surgery section is organized by body system, and inside each system by type of procedure: incision, excision, repair, endoscopy and so on. When you know the suffix, you already know which part of the CPT book to open.</div>`,
+quiz:[{q:"A note says 'the joint fluid was aspirated'. Which suffix fits?",o:["-centesis","-desis","-pexy","-ostomy"],a:0,why:"-centesis is a puncture to remove fluid (arthrocentesis)."},
+{q:"Which describes creating a permanent opening?",o:["Colotomy","Colectomy","Colostomy","Coloscopy"],a:2,why:"-ostomy creates an opening."},
+{q:"'Hepatomegaly' means:",o:["Liver inflammation","Enlarged liver","Liver removal","Liver pain"],a:1,why:"-megaly means enlargement."},
+{q:"'Mastopexy' is a:",o:["Breast removal","Breast lift (fixation)","Breast biopsy","Breast incision"],a:1,why:"-pexy means fixing in place."}],
+cards:[["-ectomy","surgical removal"],["-otomy","incision, cutting into"],["-ostomy","creating an opening"],["-plasty","surgical repair"],["-rrhaphy","suturing"],["-oma","tumor, mass"]]},
+
+{id:"w1s3",w:1,n:3,title:"The body map: directions, planes and regions",min:60,
+obj:["Use directional terms correctly","Name the body planes and cavities","Know why right, left and bilateral matter in coding"],
+body:`<h2>Anatomical position</h2>
+<p>Every direction is described as if the person is standing, facing you, arms at the sides, palms forward. "Left" always means the <b>patient's</b> left.</p>
+<h2>Directional terms</h2>
+<div class="scroll"><table><thead><tr><th>Term</th><th>Meaning</th><th>Opposite</th></tr></thead><tbody>
+<tr><td>Superior</td><td>toward the head</td><td>Inferior: toward the feet</td></tr>
+<tr><td>Anterior (ventral)</td><td>front</td><td>Posterior (dorsal): back</td></tr>
+<tr><td>Medial</td><td>toward the midline</td><td>Lateral: away from the midline</td></tr>
+<tr><td>Proximal</td><td>closer to where a limb attaches</td><td>Distal: farther from the attachment</td></tr>
+<tr><td>Superficial</td><td>near the surface</td><td>Deep: farther inside</td></tr>
+</tbody></table></div>
+<h2>Planes and cavities</h2>
+<ul><li><b>Sagittal:</b> divides left and right. <b>Coronal (frontal):</b> front and back. <b>Transverse:</b> top and bottom.</li>
+<li><b>Dorsal cavity:</b> cranial (brain) and spinal. <b>Ventral cavity:</b> thoracic (heart, lungs) and abdominopelvic.</li>
+<li>The abdomen is described in four quadrants: right upper (RUQ), left upper (LUQ), right lower (RLQ), left lower (LLQ).</li></ul>
+<h2>Why side and depth matter in coding</h2>
+<ul><li>Many ICD-10-CM codes include laterality: a different code for right, left or both sides.</li>
+<li>On procedures, the modifiers <code>RT</code> (right) and <code>LT</code> (left) and modifier <code>50</code> (bilateral) tell the payer which side was treated.</li>
+<li>Depth changes the code too: a repair of a superficial wound is coded differently from a deep one.</li></ul>
+<div class="box ex"><b class="k">Real example</b>"Lesion removed from the lateral aspect of the distal right forearm." Lateral = away from the midline (thumb side), distal = toward the wrist, right side. A coder needs all three to pick the right code and modifier.</div>`,
+quiz:[{q:"The wrist is ______ to the elbow.",o:["Proximal","Distal","Medial","Superior"],a:1,why:"The wrist is farther from where the arm attaches."},
+{q:"Which plane divides the body into front and back?",o:["Sagittal","Transverse","Coronal (frontal)","Midline"],a:2,why:"The coronal or frontal plane."},
+{q:"Which modifier tells the payer a procedure was done on both sides?",o:["RT","LT","50","25"],a:2,why:"Modifier 50 = bilateral procedure."},
+{q:"Right upper quadrant pain often relates to which organ?",o:["Spleen","Liver and gallbladder","Appendix","Sigmoid colon"],a:1,why:"The liver and gallbladder sit in the RUQ."}],
+cards:[["Proximal","closer to the attachment point"],["Lateral","away from the midline"],["Sagittal plane","divides left and right"],["Modifier 50","bilateral procedure"],["Posterior","back side (dorsal)"],["RUQ","right upper quadrant"]]}
+];
+
+const WQ={1:[
+{q:"Which part of 'cardiomegaly' tells you the condition?",o:["cardi","o","-megaly","There isn't one"],a:2,why:"-megaly = enlargement."},
+{q:"'Dermatitis' means:",o:["Skin tumor","Inflammation of the skin","Skin removal","Skin specialist"],a:1,why:"dermat (skin) + -itis (inflammation)."},
+{q:"Correct combination of oste/o + -itis:",o:["osteoitis","ostitis","osteitis","osteotis"],a:2,why:"Drop the o before a vowel: oste + itis."},
+{q:"'Tachycardia' means:",o:["Slow heart rate","Fast heart rate","Heart inflammation","Heart enlargement"],a:1,why:"tachy- fast."},
+{q:"Which suffix means incision into?",o:["-ectomy","-otomy","-ostomy","-pexy"],a:1,why:"-otomy."},
+{q:"Rhinoplasty is:",o:["Nose surgery to repair or reshape","Removal of the nose","Nose bleed","Ear repair"],a:0,why:"rhin/o nose + -plasty repair."},
+{q:"Which is a fluid-removal puncture?",o:["Arthrodesis","Arthrocentesis","Arthroplasty","Arthroscopy"],a:1,why:"-centesis."},
+{q:"'Herniorrhaphy' means:",o:["Hernia removal","Suture repair of a hernia","Hernia pain","Hernia incision"],a:1,why:"-rrhaphy = suturing."},
+{q:"'Intramuscular' means:",o:["Around the muscle","Within the muscle","Under the muscle","Between muscles"],a:1,why:"intra- within."},
+{q:"The knee is ______ to the hip.",o:["Proximal","Distal","Superior","Medial"],a:1,why:"Farther from the attachment."},
+{q:"Which plane divides top and bottom?",o:["Sagittal","Coronal","Transverse","Frontal"],a:2,why:"Transverse."},
+{q:"Left and right always refer to:",o:["The coder's side","The patient's side","The doctor's side","The image's side"],a:1,why:"Always the patient's left and right."},
+{q:"Mamm/o and mast/o both mean:",o:["Muscle","Breast","Mother","Mouth"],a:1,why:"Breast."},
+{q:"A permanent opening from the colon to the skin:",o:["Colectomy","Colotomy","Colostomy","Colonoscopy"],a:2,why:"-ostomy."},
+{q:"Modifier for a procedure on the right side:",o:["RT","LT","50","59"],a:0,why:"RT = right side."}
+]};
+
+const GL=[["-centesis","puncture to remove fluid"],["-desis","fusion, binding"],["-ectomy","surgical removal"],["-emia","blood condition"],["-itis","inflammation"],["-megaly","enlargement"],["-oma","tumor, mass"],["-ostomy","creating a new opening"],["-otomy","incision, cutting into"],["-pexy","fixation"],["-plasty","surgical repair or reconstruction"],["-rrhaphy","suturing"],["-scopy","visual examination with a scope"],["-tripsy","crushing"],["Anterior","front (ventral)"],["arthr/o","joint"],["brady-","slow"],["cardi/o","heart"],["chol/e","bile, gall"],["Combining vowel","usually o; links word parts"],["Coronal plane","divides front and back"],["cyst/o","urinary bladder, sac"],["dermat/o","skin"],["Distal","farther from the attachment point"],["dys-","difficult, painful"],["gastr/o","stomach"],["hepat/o","liver"],["hyper-","above normal"],["hypo-","below normal"],["intra-","within"],["lapar/o","abdominal wall"],["Lateral","away from the midline"],["mamm/o, mast/o","breast"],["Medial","toward the midline"],["Modifier 50","bilateral procedure"],["my/o","muscle"],["nephr/o, ren/o","kidney"],["neur/o","nerve"],["oste/o","bone"],["peri-","around"],["Posterior","back (dorsal)"],["Proximal","closer to the attachment point"],["RT / LT","right side / left side modifiers"],["Sagittal plane","divides left and right"],["sub-","under"],["tachy-","fast"],["Transverse plane","divides top and bottom"]];
+
+/* progress: this browser only, with a copy code to move devices */
+const KEY="cpc-path-v1";let S={done:{},quiz:{},weekly:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const ls=w=>L.filter(x=>x.w===w);
+function weekDone(w){const l=ls(w);const q=S.weekly["w"+w];return l.length>0&&l.every(x=>S.done[x.id])&&q&&q.best>=.8}
+function open(w){return w===1||weekDone(w-1)}
+function curWeek(){let w=1;while(w<47&&weekDone(w))w++;return w}
+const view=document.getElementById("view"),nav=document.getElementById("nav");
+const NAV=[["home","Home"],["week","This week"],["path","Full path"],["glossary","Glossary"],["exam","About the CPC"],["progress","My progress"]];
+function renderNav(r){nav.innerHTML=NAV.map(([k,t])=>`<button data-go="${k}" ${r===k?'aria-current="page"':''}>${t}</button>`).join("")}
+function stageHTML(){const cw=curWeek();return`<div class="stages">${STAGES.map(([s,t,d,x,a,b])=>`<div class="stg ${cw>b?"done":cw>=a?"cur":""}"><b>${s}</b><h3>${t}</h3><p>${d}</p></div>`).join("")}</div>`}
+
+function home(){const done=L.filter(x=>S.done[x.id]).length,cw=curWeek(),days=Math.max(0,Math.ceil((EXAM-new Date())/864e5));const next=L.find(x=>!S.done[x.id]&&open(x.w));
+ view.innerHTML=`<header><h1 class="title">Your path to the CPC</h1><p class="lead">About 3 to 4 hours a week: three one-hour sessions and a short quiz on the weekend. Each week opens when you finish the one before it. Target: the CPC exam in October 2027.</p></header>
+ ${stageHTML()}
+ <div class="stats"><div class="stat"><b>Week ${cw}</b><span>current week</span></div><div class="stat"><b>${done}/${L.length}</b><span>sessions done (written so far)</span></div><div class="stat"><b>${days}</b><span>days to the October 2027 target</span></div></div>
+ ${next?`<div class="card"><p class="note">Next session</p><h2 class="sec" style="margin:4px 0 6px">${next.title}</h2><p class="note">Week ${next.w} · Session ${next.n} of 3 · ${next.min} min</p><div class="row" style="margin-top:10px"><button class="btn primary" data-go="s-${next.id}">Start</button></div></div>`:""}`}
+
+function week(w){if(!open(w)){view.innerHTML=`<h1 class="title">Week ${w}</h1><div class="lockbox"><b>Locked.</b> Finish the three Week ${w-1} sessions and score 80% or more on its weekly quiz first.</div><button class="btn" data-go="week-${w-1}">Go to Week ${w-1}</button>`;return}
+ const info=WEEKS[w];if(!ls(w).length){view.innerHTML=`<h1 class="title">Week ${w}${info?": "+info[0]:""}</h1>${info?`<p class="lead">${info[1]}</p>`:""}<div class="card"><b>Unlocked.</b> This week's sessions are being prepared. Let Luis know you're ready for Week ${w}.</div>`;return}
+ const all=ls(w).every(x=>S.done[x.id]),q=S.weekly["w"+w];
+ view.innerHTML=`<header><p class="note">Week ${w} · suggested start ${fmt(wkDate(w))}</p><h1 class="title">${info[0]}</h1><p class="lead">${info[1]}</p></header>
+ <div class="list">${ls(w).map(x=>`<button class="item ${S.done[x.id]?"done":"cur"}" data-go="s-${x.id}"><span><h3>Session ${x.n}: ${x.title}</h3><p>${x.min} min · reading, quiz, flashcards</p></span><span class="stamp ${S.done[x.id]?"ok":"cur"}">${S.done[x.id]?"DONE":"TO DO"}</span></button>`).join("")}
+ <button class="item ${q&&q.best>=.8?"done":all?"cur":"lock"}" data-go="${all?"quiz-"+w:"week-"+w}" ${all?"":"disabled"}><span><h3>Weekly quiz</h3><p>${WQ[w].length} questions · 80% opens Week ${w+1}${all?"":" · finish the three sessions first"}</p></span><span class="stamp ${q?(q.best>=.8?"ok":"lock"):"cur"}">${q?Math.round(q.best*100)+"%":"TO DO"}</span></button></div>`}
+
+const ans={};
+const qHTML=(qs,k)=>qs.map((x,i)=>`<div class="q" data-q="${k}-${i}"><p class="s">${i+1}. ${x.q}</p><div class="opts">${x.o.map((o,j)=>`<button class="opt" data-pick="${k}|${i}|${j}">${o}</button>`).join("")}</div><p class="why" hidden></p></div>`).join("");
+function session(id){const x=L.find(l=>l.id===id);if(!x){home();return}if(!open(x.w)){week(x.w);return}ans[id]={};
+ view.innerHTML=`<header><p class="note">Week ${x.w} · Session ${x.n} of 3 · ${x.min} min</p><h1 class="title">${x.title}</h1></header>
+ <div class="obj"><b>By the end you can</b><ul>${x.obj.map(o=>`<li>${o}</li>`).join("")}</ul></div>
+ <article class="card article">${x.body}</article>
+ <section><h2 class="sec">Check yourself</h2>${qHTML(x.quiz,id)}</section>
+ <section><h2 class="sec">Flashcards</h2><p class="note">Tap to flip.</p><div class="flash">${x.cards.map(([f,b])=>`<button class="fc" data-f="${encodeURIComponent(f)}" data-b="${encodeURIComponent(b)}"><b>Term</b>${f}</button>`).join("")}</div></section>
+ <div class="card row"><span class="note" id="fm">${S.done[id]?"Session complete.":"Answer the questions above to finish this session."}</span><button class="btn primary" id="md" ${!S.done[id]&&S.quiz[id]?"":"disabled"}>${S.done[id]?"Completed":"Mark session complete"}</button></div>
+ <button class="btn" data-go="week-${x.w}">Back to Week ${x.w}</button>`;
+ document.getElementById("md").onclick=e=>{S.done[id]=true;save();e.target.disabled=true;e.target.textContent="Completed";document.getElementById("fm").textContent="Session complete. Saved in this browser."}}
+
+function quiz(w){if(!open(w)||!ls(w).every(x=>S.done[x.id])){week(w);return}ans["q"+w]={};
+ view.innerHTML=`<header><h1 class="title">Week ${w} quiz</h1><p class="lead">${WQ[w].length} questions. Score 80% or more to open Week ${w+1}. Retake as often as you like; your best score counts.</p></header>${qHTML(WQ[w],"q"+w)}<div class="card row" id="res"><span class="note">Answer all questions to see your score.</span></div>`}
+
+function pick(k,i,j){const isQ=/^q\d+$/.test(k),qs=isQ?WQ[+k.slice(1)]:L.find(l=>l.id===k).quiz;if(!ans[k])ans[k]={};if(ans[k][i]!==undefined)return;ans[k][i]=j;
+ const box=document.querySelector(`[data-q="${k}-${i}"]`);box.querySelectorAll(".opt").forEach((b,m)=>{b.disabled=true;if(m===qs[i].a)b.classList.add("right");else if(m===j)b.classList.add("wrong")});
+ const w=box.querySelector(".why");w.hidden=false;w.textContent=(j===qs[i].a?"Correct. ":"Not quite. ")+qs[i].why;
+ if(Object.keys(ans[k]).length===qs.length){const ok=qs.filter((q,m)=>ans[k][m]===q.a).length,sc=ok/qs.length;
+  if(isQ){const wk=+k.slice(1),p=S.weekly["w"+wk];S.weekly["w"+wk]={best:Math.max(sc,p?p.best:0)};save();
+   document.getElementById("res").innerHTML=`<span class="score">${Math.round(sc*100)}%</span><span>${ok} of ${qs.length}. ${sc>=.8?`Week ${wk+1} is open.`:"Review the sessions and try again."}</span><button class="btn" data-go="quiz-${wk}-r">Retake</button>${sc>=.8?`<button class="btn primary" data-go="week-${wk+1}">Go to Week ${wk+1}</button>`:""}`}
+  else{S.quiz[k]={score:sc};save();if(!S.done[k]){document.getElementById("md").disabled=false;document.getElementById("fm").textContent=`Quiz: ${ok}/${qs.length}. Review any misses, then mark the session complete.`}}}}
+
+function path(){view.innerHTML=`<header><h1 class="title">The full path</h1><p class="lead">Five stages from December 2026 to the CPC in October 2027. Sessions are added week by week.</p></header>${stageHTML()}
+ <div class="list">${STAGES.map(([s,t,d,x])=>`<div class="item"><span><h3>${s}: ${t}</h3><p>${d} · ${x}</p></span></div>`).join("")}</div>
+ <div class="card"><b>Books you'll need for Stage 2 onward</b><p class="note" style="margin-top:6px">The current-year AMA CPT Professional Edition, an ICD-10-CM book and a HCPCS Level II book. The exam allows only these three. Buy the 2027 editions in early 2027 and practice with them, since you'll use them during the exam.</p></div>`}
+
+function glossary(){view.innerHTML=`<header><h1 class="title">Glossary</h1><p class="lead">Every term from your sessions, alphabetical. It grows each week.</p></header><input class="search" id="gq" placeholder="Search a term" aria-label="Search glossary"><div id="gl" style="display:flex;flex-direction:column;gap:8px"></div>`;
+ const draw=q=>{document.getElementById("gl").innerHTML=GL.filter(([t,d])=>(t+d).toLowerCase().includes(q)).map(([t,d])=>`<div class="term"><b>${t}</b><p>${d}</p></div>`).join("")||'<p class="note">No match.</p>'};draw("");document.getElementById("gq").oninput=e=>draw(e.target.value.toLowerCase())}
+
+function exam(){view.innerHTML=`<header><h1 class="title">About the CPC exam</h1><p class="lead">The Certified Professional Coder exam from AAPC.</p></header>
+ <div class="stats"><div class="stat"><b>100</b><span>multiple-choice questions</span></div><div class="stat"><b>4 h</b><span>one sitting</span></div><div class="stat"><b>70%</b><span>to pass (70 correct)</span></div><div class="stat"><b>$425</b><span>one attempt ($499 for two)</span></div></div>
+ <div class="card"><b>What it covers</b><p class="note" style="margin-top:6px">Terminology 4 · Anatomy 4 · Compliance 3 · Coding guidelines 7 · ICD-10-CM 5 · HCPCS 3 · CPT surgery 10000–60000 series 36 (6 each) · Radiology 6 · Pathology and lab 6 · Medicine 6 · E/M 6 · Anesthesia 4 · Cases 10.</p>
+ <p class="note">Taken at a testing center or at home with an online proctor. Open book: only the CPT Professional Edition, ICD-10-CM and HCPCS Level II books.</p>
+ <p class="note">Source: <a href="https://www.aapc.com/certifications/cpc/taking-the-cpc-exam" target="_blank" rel="noopener">AAPC, Taking the CPC exam</a> (checked November 2026). Confirm details when you register.</p></div>`}
+
+function progress(){view.innerHTML=`<header><h1 class="title">My progress</h1><p class="lead">Your progress is saved in this browser only. To continue on another phone or computer, copy your progress code here and paste it there.</p></header>
+ <div class="card"><b>1. Copy your code</b><textarea id="out" readonly aria-label="Progress code"></textarea><div class="row" style="margin-top:8px"><button class="btn primary" id="cp">Copy code</button><span class="note" id="cpm"></span></div></div>
+ <div class="card"><b>2. On the other device, paste it here</b><textarea id="inp" aria-label="Paste progress code"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="ld">Load progress</button><span class="note" id="ldm"></span></div></div>`;
+ const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));document.getElementById("out").value=code;
+ document.getElementById("cp").onclick=()=>{navigator.clipboard.writeText(code).then(()=>document.getElementById("cpm").textContent="Copied.").catch(()=>{document.getElementById("out").select();document.getElementById("cpm").textContent="Select the text and copy it."})};
+ document.getElementById("ld").onclick=()=>{try{const d=JSON.parse(decodeURIComponent(escape(atob(document.getElementById("inp").value.trim()))));if(!d||!d.done)throw 0;S={done:d.done||{},quiz:d.quiz||{},weekly:d.weekly||{}};save();document.getElementById("ldm").textContent="Progress loaded."}catch(e){document.getElementById("ldm").textContent="That code didn't work. Copy it again and paste the whole text."}}}
+
+function route(){const h=(location.hash||"#home").slice(1);let r=h;
+ if(h==="home")home();else if(h==="week")week(curWeek());else if(h.startsWith("week-"))week(+h.slice(5)),r="week";else if(h.startsWith("s-"))session(h.slice(2)),r="week";else if(h.startsWith("quiz-"))quiz(parseInt(h.slice(5))),r="week";
+ else if(h==="path")path();else if(h==="glossary")glossary();else if(h==="exam")exam();else if(h==="progress")progress();else home(),r="home";renderNav(r);window.scrollTo(0,0)}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){const t=g.dataset.go;if(t.endsWith("-r")){location.hash="";location.hash=t.slice(0,-2)}else location.hash=t;return}
+ const p=e.target.closest("[data-pick]");if(p){const [k,i,j]=p.dataset.pick.split("|");pick(k,+i,+j);return}
+ const f=e.target.closest(".fc");if(f){const on=f.classList.toggle("flip");f.innerHTML=on?`<b>Meaning</b>${decodeURIComponent(f.dataset.b)}`:`<b>Term</b>${decodeURIComponent(f.dataset.f)}`}});
+window.addEventListener("hashchange",route);route();
+}
+</script>
+</body>
+</html>
