@@ -187,6 +187,124 @@ quiz:[{q:"The wrist is ______ to the elbow.",o:["Proximal","Distal","Medial","Su
 {q:"Which modifier tells the payer a procedure was done on both sides?",o:["RT","LT","50","25"],a:2,why:"Modifier 50 = bilateral procedure."},
 {q:"Right upper quadrant pain often relates to which organ?",o:["Spleen","Liver and gallbladder","Appendix","Sigmoid colon"],a:1,why:"The liver and gallbladder sit in the RUQ."}],
 cards:[["Proximal","closer to the attachment point"],["Lateral","away from the midline"],["Sagittal plane","divides left and right"],["Modifier 50","bilateral procedure"],["Posterior","back side (dorsal)"],["RUQ","right upper quadrant"]]}
+,
+{id:"w2s1",w:2,n:1,title:"The skin (integumentary system)",min:60,
+obj:["Name the three layers of the skin and what sits in each","Use the word roots for skin, hair, nails and glands","Describe common skin lesions and why depth and size matter in coding"],
+body:`<h2>Three layers</h2>
+<div class="scroll"><table><thead><tr><th>Layer</th><th>What it is</th><th>Why coders care</th></tr></thead><tbody>
+<tr><td><b>Epidermis</b></td><td>Thin outer layer, no blood vessels; makes new skin cells and melanin (pigment)</td><td>Shave removals and many destructions stay at this level</td></tr>
+<tr><td><b>Dermis</b></td><td>Thicker middle layer: blood vessels, nerves, hair follicles, sweat and oil glands</td><td>Biopsies and excisions go into the dermis</td></tr>
+<tr><td><b>Subcutaneous tissue</b> (hypodermis)</td><td>Fat and connective tissue under the dermis</td><td>A wound repair that closes this layer separately is more complex than a one-layer repair</td></tr>
+</tbody></table></div>
+<p>Below the subcutaneous tissue are the <b>fascia</b> (a sheet of tissue over the muscle) and then the muscle. Notes about how "deep" a procedure went use these names.</p>
+<h2>Roots for skin and its parts</h2>
+<div class="scroll"><table><thead><tr><th>Root</th><th>Meaning</th><th>Example</th></tr></thead><tbody>
+<tr><td><code>derm/o</code>, <code>dermat/o</code>, <code>cutane/o</code></td><td>skin</td><td>dermatitis, subcutaneous</td></tr>
+<tr><td><code>kerat/o</code></td><td>hard, horny tissue (keratin)</td><td>actinic keratosis</td></tr>
+<tr><td><code>melan/o</code></td><td>black, dark</td><td>melanoma</td></tr>
+<tr><td><code>onych/o</code></td><td>nail</td><td>onychomycosis (fungal nail infection)</td></tr>
+<tr><td><code>trich/o</code></td><td>hair</td><td>trichology</td></tr>
+<tr><td><code>seb/o</code></td><td>oil (sebum)</td><td>seborrheic keratosis</td></tr>
+<tr><td><code>hidr/o</code></td><td>sweat</td><td>hyperhidrosis (too much sweating)</td></tr>
+<tr><td><code>lip/o</code></td><td>fat</td><td>lipoma (benign fatty tumor)</td></tr>
+<tr><td><code>xer/o</code></td><td>dry</td><td>xeroderma (dry skin)</td></tr>
+</tbody></table></div>
+<h2>What lesions look like</h2>
+<ul><li><b>Macule:</b> flat spot, color change only (a freckle).</li>
+<li><b>Papule:</b> small raised bump. A larger, deeper one is a <b>nodule</b>.</li>
+<li><b>Vesicle:</b> small blister with clear fluid. A <b>pustule</b> holds pus.</li>
+<li><b>Ulcer:</b> an open sore where skin tissue is lost.</li></ul>
+<h2>Conditions you'll code often</h2>
+<ul><li><b>Basal cell carcinoma</b> and <b>squamous cell carcinoma:</b> the most common skin cancers.</li>
+<li><b>Melanoma:</b> cancer of the pigment cells; the most dangerous skin cancer.</li>
+<li><b>Actinic keratosis:</b> rough, scaly spot from sun damage that can become cancer.</li>
+<li><b>Cellulitis:</b> bacterial infection of the dermis and subcutaneous tissue.</li>
+<li><b>Psoriasis:</b> chronic condition with thick, scaly plaques.</li></ul>
+<h2>Burns</h2>
+<p>Burns are described by depth: <b>first degree</b> (epidermis only, red), <b>second degree</b> (into the dermis, blisters) and <b>third degree</b> (full thickness, through all skin layers). ICD-10-CM also asks how much of the body surface is burned, which is estimated with the <b>rule of nines</b>.</p>
+<div class="box ex"><b class="k">Real example</b>"Excision of a 1.2 cm basal cell carcinoma from the left cheek, layered closure." A coder needs the diagnosis (malignant, not benign), the location (face), the size (1.2 cm) and the type of closure (layered means more than the top layer was closed). Each one changes the code.</div>
+<div class="box tip"><b class="k">Why this matters for the CPC</b>The CPT 10000 series (integumentary) has its own questions on the exam. Most of them depend on reading lesion type, size, location and depth correctly.</div>`,
+quiz:[{q:"Which layer holds the blood vessels, nerves and sweat glands?",o:["Epidermis","Dermis","Subcutaneous tissue","Fascia"],a:1,why:"The dermis is the middle layer with vessels, nerves, follicles and glands."},
+{q:"'Onychomycosis' is a fungal infection of the:",o:["Hair","Nail","Sweat glands","Fat"],a:1,why:"onych/o = nail, myc/o = fungus, -osis = condition."},
+{q:"A small blister filled with clear fluid is a:",o:["Macule","Papule","Vesicle","Ulcer"],a:2,why:"A vesicle holds clear fluid; a pustule holds pus."},
+{q:"A burn that goes through all layers of the skin is:",o:["First degree","Second degree","Third degree","Superficial"],a:2,why:"Third degree = full thickness."}],
+cards:[["Epidermis","outer skin layer, no blood vessels"],["Dermis","middle layer: vessels, nerves, glands"],["melan/o","black, dark"],["onych/o","nail"],["Macule","flat spot, color change only"],["Actinic keratosis","sun-damage spot that can become cancer"]]},
+
+{id:"w2s2",w:2,n:2,title:"Bones, joints and fractures",min:60,
+obj:["Name the main bones and the parts of a long bone","Tell fracture types apart","Avoid the classic trap: 'open fracture' vs 'open treatment'"],
+body:`<h2>The skeleton in two parts</h2>
+<ul><li><b>Axial skeleton:</b> skull, spine (vertebrae), ribs and sternum: the center of the body.</li>
+<li><b>Appendicular skeleton:</b> shoulders, arms, hands, pelvis, legs and feet: the limbs and what attaches them.</li></ul>
+<h2>Parts of a long bone</h2>
+<p>A long bone like the femur has a shaft, the <b>diaphysis</b>, and two ends, the <b>epiphyses</b>. Notes say where a fracture is, for example "fracture of the shaft of the femur", and the code changes with that location.</p>
+<h2>Bones and roots to know</h2>
+<div class="scroll"><table><thead><tr><th>Root</th><th>Meaning</th><th>Root</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>oste/o</code></td><td>bone</td><td><code>arthr/o</code></td><td>joint</td></tr>
+<tr><td><code>chondr/o</code></td><td>cartilage</td><td><code>crani/o</code></td><td>skull</td></tr>
+<tr><td><code>cost/o</code></td><td>rib</td><td><code>vertebr/o</code>, <code>spondyl/o</code></td><td>vertebra</td></tr>
+<tr><td><code>femor/o</code></td><td>femur (thigh bone)</td><td><code>humer/o</code></td><td>humerus (upper arm)</td></tr>
+<tr><td><code>radi/o</code>, <code>uln/o</code></td><td>forearm bones (radius on the thumb side)</td><td><code>tibi/o</code>, <code>fibul/o</code></td><td>lower leg bones (tibia is the shin)</td></tr>
+</tbody></table></div>
+<h2>Fracture types</h2>
+<ul><li><b>Closed:</b> the skin is not broken. <b>Open</b> (compound): the bone breaks through the skin.</li>
+<li><b>Displaced:</b> the pieces moved out of line. <b>Nondisplaced:</b> they stayed in place.</li>
+<li><b>Comminuted:</b> broken into several pieces. <b>Greenstick:</b> bent and cracked on one side, common in children.</li>
+<li><b>Pathologic:</b> caused by disease that weakened the bone (for example osteoporosis or cancer), not by a strong injury.</li></ul>
+<div class="box ex"><b class="k">The classic trap</b>An <b>open fracture</b> describes the injury: bone through the skin. <b>Open treatment</b> describes the procedure: the surgeon cut in to fix the bone (for example ORIF: open reduction and internal fixation). A closed fracture can get open treatment, and an open fracture can be treated without surgery. Read both separately.</div>
+<h2>The 7th character on injury codes</h2>
+<p>ICD-10-CM injury codes end with a 7th character that tells which encounter this is:</p>
+<ul><li><code>A</code> Initial encounter: active treatment.</li>
+<li><code>D</code> Subsequent encounter: routine healing, follow-up.</li>
+<li><code>S</code> Sequela: a late effect of the injury.</li></ul>
+<p>Fracture codes have extra options too, for example open fracture, delayed healing, nonunion or malunion. You'll practice these in Stage 2.</p>
+<div class="box tip"><b class="k">Why this matters for the CPC</b>The CPT 20000 series (musculoskeletal) is its own exam section. Fracture questions test whether you can read the type of fracture and the type of treatment separately.</div>`,
+quiz:[{q:"The patient's bone broke through the skin. This is a(n):",o:["Closed fracture","Open fracture","Greenstick fracture","Pathologic fracture"],a:1,why:"Open (compound) = through the skin."},
+{q:"A closed fracture fixed with surgery, plates and screws is:",o:["Impossible","Closed fracture with open treatment (ORIF)","Open fracture with closed treatment","A pathologic fracture"],a:1,why:"Fracture type and treatment type are separate. ORIF is open treatment."},
+{q:"The shaft of a long bone is the:",o:["Epiphysis","Diaphysis","Cartilage","Fascia"],a:1,why:"The diaphysis is the shaft."},
+{q:"7th character for the first visit with active fracture treatment:",o:["A","D","S","G"],a:0,why:"A = initial encounter, active treatment."}],
+cards:[["Axial skeleton","skull, spine, ribs, sternum"],["Diaphysis","shaft of a long bone"],["chondr/o","cartilage"],["Comminuted fracture","bone broken into several pieces"],["ORIF","open reduction and internal fixation"],["7th character D","subsequent encounter, routine healing"]]},
+
+{id:"w2s3",w:2,n:3,title:"Muscles, movement and the spine",min:60,
+obj:["Name the types of muscle and the movement terms","Count the vertebrae by region","Recognize common musculoskeletal conditions and procedures"],
+body:`<h2>Three types of muscle</h2>
+<ul><li><b>Skeletal:</b> moves the body; you control it.</li>
+<li><b>Smooth:</b> in organs like the stomach and blood vessels; works on its own.</li>
+<li><b>Cardiac:</b> only in the heart.</li></ul>
+<p>Muscles attach to bones through <b>tendons</b> (<code>ten/o</code>, <code>tendin/o</code>). Bones attach to other bones through <b>ligaments</b>.</p>
+<h2>Movement terms</h2>
+<div class="scroll"><table><thead><tr><th>Term</th><th>Meaning</th><th>Opposite</th></tr></thead><tbody>
+<tr><td>Flexion</td><td>bending, the angle gets smaller</td><td>Extension: straightening</td></tr>
+<tr><td>Abduction</td><td>moving away from the midline (arm out to the side)</td><td>Adduction: moving toward the midline</td></tr>
+<tr><td>Supination</td><td>turning the palm up</td><td>Pronation: turning the palm down</td></tr>
+<tr><td>Rotation</td><td>turning around an axis (shaking the head "no")</td><td>&nbsp;</td></tr>
+</tbody></table></div>
+<h2>The spine by region</h2>
+<div class="scroll"><table><thead><tr><th>Region</th><th>Vertebrae</th><th>Where</th></tr></thead><tbody>
+<tr><td>Cervical</td><td>7 (C1 to C7)</td><td>neck</td></tr>
+<tr><td>Thoracic</td><td>12 (T1 to T12)</td><td>upper back, where the ribs attach</td></tr>
+<tr><td>Lumbar</td><td>5 (L1 to L5)</td><td>lower back</td></tr>
+<tr><td>Sacrum and coccyx</td><td>fused bones</td><td>base of the spine and tailbone</td></tr>
+</tbody></table></div>
+<p>Between vertebrae sit the <b>intervertebral discs</b>. A note like "L4–L5 disc herniation" tells you the region (lumbar) and the exact level.</p>
+<h2>Common conditions</h2>
+<ul><li><b>Osteoarthritis:</b> wear of the cartilage in a joint. <b>Rheumatoid arthritis:</b> autoimmune inflammation of joints.</li>
+<li><b>Osteoporosis:</b> weak, thin bones that break easily.</li>
+<li><b>Herniated disc:</b> disc material pushes out and can press on a nerve.</li>
+<li><b>Carpal tunnel syndrome:</b> a nerve squeezed at the wrist, causing numbness in the hand.</li>
+<li><b>Rotator cuff tear:</b> tear in the shoulder's group of tendons.</li></ul>
+<h2>Procedures you'll see in notes</h2>
+<ul><li><b>Arthroscopy:</b> looking inside a joint with a scope.</li>
+<li><b>Arthroplasty:</b> joint replacement or repair (THA = total hip arthroplasty, TKA = total knee arthroplasty).</li>
+<li><b>Arthrodesis:</b> joint fusion, common in the spine.</li>
+<li><b>Laminectomy:</b> removing part of a vertebra to relieve pressure on nerves.</li></ul>
+<div class="box ex"><b class="k">Real example</b>"Lumbar laminectomy at L3, L4 and L5." Three levels of the spine. In spine surgery, each extra level is usually reported with an additional code, so counting the levels correctly changes the payment.</div>
+<div class="box tip"><b class="k">Abbreviations to know</b>ROM = range of motion · ORIF = open reduction internal fixation · THA / TKA = total hip / total knee arthroplasty · OA = osteoarthritis · RA = rheumatoid arthritis</div>`,
+quiz:[{q:"Raising the arm out to the side, away from the body, is:",o:["Adduction","Abduction","Flexion","Pronation"],a:1,why:"Abduction = away from the midline."},
+{q:"How many lumbar vertebrae are there?",o:["5","7","12","4"],a:0,why:"L1 to L5."},
+{q:"Muscles attach to bones through:",o:["Ligaments","Tendons","Cartilage","Discs"],a:1,why:"Tendons connect muscle to bone; ligaments connect bone to bone."},
+{q:"TKA stands for:",o:["Total knee arthroplasty","Tendon knee arthroscopy","Thoracic knee alignment","Total kinetic assessment"],a:0,why:"Total knee arthroplasty: knee replacement."}],
+cards:[["Flexion","bending a joint"],["Abduction","moving away from the midline"],["Cervical spine","C1–C7, neck"],["Thoracic spine","T1–T12, upper back"],["Tendon","connects muscle to bone"],["Arthroplasty","joint replacement or repair"]]}
+
 ];
 
 const WQ={1:[
@@ -205,9 +323,30 @@ const WQ={1:[
 {q:"Mamm/o and mast/o both mean:",o:["Muscle","Breast","Mother","Mouth"],a:1,why:"Breast."},
 {q:"A permanent opening from the colon to the skin:",o:["Colectomy","Colotomy","Colostomy","Colonoscopy"],a:2,why:"-ostomy."},
 {q:"Modifier for a procedure on the right side:",o:["RT","LT","50","59"],a:0,why:"RT = right side."}
-]};
+],
+2:[
+{q:"Which layer is the outermost layer of the skin?",o:["Dermis","Epidermis","Subcutaneous tissue","Fascia"],a:1,why:"The epidermis is the outer layer."},
+{q:"'Melanoma' is a cancer of the:",o:["Fat cells","Pigment cells","Nail bed","Sweat glands"],a:1,why:"melan/o = dark; melanoma starts in pigment cells."},
+{q:"A flat spot that is only a change in color is a:",o:["Papule","Nodule","Macule","Pustule"],a:2,why:"Macule."},
+{q:"'Lipoma' means:",o:["Benign fatty tumor","Skin infection","Dry skin","Nail fungus"],a:0,why:"lip/o fat + -oma tumor."},
+{q:"Cellulitis is:",o:["A fat deposit","A bacterial infection of the dermis and subcutaneous tissue","A type of skin cancer","A burn"],a:1,why:"Cellulitis is a bacterial skin infection."},
+{q:"A second-degree burn reaches the:",o:["Epidermis only","Dermis, with blisters","Muscle","Bone"],a:1,why:"Second degree goes into the dermis and usually blisters."},
+{q:"The skull, spine and ribs belong to the:",o:["Appendicular skeleton","Axial skeleton","Muscular system","Integumentary system"],a:1,why:"Axial = the center of the body."},
+{q:"A child's bone that bends and cracks on one side has a:",o:["Comminuted fracture","Greenstick fracture","Pathologic fracture","Open fracture"],a:1,why:"Greenstick fracture."},
+{q:"A hip broken because osteoporosis weakened the bone is a:",o:["Pathologic fracture","Greenstick fracture","Open fracture","Comminuted fracture"],a:0,why:"Pathologic: disease weakened the bone."},
+{q:"'Open treatment' of a fracture means:",o:["The bone came through the skin","The surgeon opened the site to fix the bone","The patient was treated in an open clinic","The fracture is still open"],a:1,why:"Open treatment describes the procedure, not the injury."},
+{q:"7th character for a follow-up visit while the fracture heals normally:",o:["A","D","S","B"],a:1,why:"D = subsequent encounter, routine healing."},
+{q:"Turning the palm up is:",o:["Pronation","Supination","Rotation","Extension"],a:1,why:"Supination = palm up."},
+{q:"How many cervical vertebrae are there?",o:["5","7","12","10"],a:1,why:"C1 to C7."},
+{q:"Joint fusion is called:",o:["Arthroplasty","Arthroscopy","Arthrodesis","Arthrocentesis"],a:2,why:"-desis = fusion."},
+{q:"A nerve squeezed at the wrist causing hand numbness:",o:["Rotator cuff tear","Carpal tunnel syndrome","Osteoarthritis","Herniated disc"],a:1,why:"Carpal tunnel syndrome."}
+]
 
-const GL=[["-centesis","puncture to remove fluid"],["-desis","fusion, binding"],["-ectomy","surgical removal"],["-emia","blood condition"],["-itis","inflammation"],["-megaly","enlargement"],["-oma","tumor, mass"],["-ostomy","creating a new opening"],["-otomy","incision, cutting into"],["-pexy","fixation"],["-plasty","surgical repair or reconstruction"],["-rrhaphy","suturing"],["-scopy","visual examination with a scope"],["-tripsy","crushing"],["Anterior","front (ventral)"],["arthr/o","joint"],["brady-","slow"],["cardi/o","heart"],["chol/e","bile, gall"],["Combining vowel","usually o; links word parts"],["Coronal plane","divides front and back"],["cyst/o","urinary bladder, sac"],["dermat/o","skin"],["Distal","farther from the attachment point"],["dys-","difficult, painful"],["gastr/o","stomach"],["hepat/o","liver"],["hyper-","above normal"],["hypo-","below normal"],["intra-","within"],["lapar/o","abdominal wall"],["Lateral","away from the midline"],["mamm/o, mast/o","breast"],["Medial","toward the midline"],["Modifier 50","bilateral procedure"],["my/o","muscle"],["nephr/o, ren/o","kidney"],["neur/o","nerve"],["oste/o","bone"],["peri-","around"],["Posterior","back (dorsal)"],["Proximal","closer to the attachment point"],["RT / LT","right side / left side modifiers"],["Sagittal plane","divides left and right"],["sub-","under"],["tachy-","fast"],["Transverse plane","divides top and bottom"]];
+};
+
+const GL=[["-centesis","puncture to remove fluid"],["-desis","fusion, binding"],["-ectomy","surgical removal"],["-emia","blood condition"],["-itis","inflammation"],["-megaly","enlargement"],["-oma","tumor, mass"],["-ostomy","creating a new opening"],["-otomy","incision, cutting into"],["-pexy","fixation"],["-plasty","surgical repair or reconstruction"],["-rrhaphy","suturing"],["-scopy","visual examination with a scope"],["-tripsy","crushing"],["Anterior","front (ventral)"],["arthr/o","joint"],["brady-","slow"],["cardi/o","heart"],["chol/e","bile, gall"],["Combining vowel","usually o; links word parts"],["Coronal plane","divides front and back"],["cyst/o","urinary bladder, sac"],["dermat/o","skin"],["Distal","farther from the attachment point"],["dys-","difficult, painful"],["gastr/o","stomach"],["hepat/o","liver"],["hyper-","above normal"],["hypo-","below normal"],["intra-","within"],["lapar/o","abdominal wall"],["Lateral","away from the midline"],["mamm/o, mast/o","breast"],["Medial","toward the midline"],["Modifier 50","bilateral procedure"],["my/o","muscle"],["nephr/o, ren/o","kidney"],["neur/o","nerve"],["oste/o","bone"],["peri-","around"],["Posterior","back (dorsal)"],["Proximal","closer to the attachment point"],["RT / LT","right side / left side modifiers"],["Sagittal plane","divides left and right"],["sub-","under"],["tachy-","fast"],["Transverse plane","divides top and bottom"],["Abduction","moving away from the midline"],["Actinic keratosis","sun-damage spot that can become cancer"],["Adduction","moving toward the midline"],["Appendicular skeleton","limbs and the bones that attach them"],["Arthrodesis","joint fusion"],["Arthroplasty","joint replacement or repair"],["Arthroscopy","looking inside a joint with a scope"],["Axial skeleton","skull, spine, ribs and sternum"],["Basal cell carcinoma","most common skin cancer"],["Cellulitis","bacterial infection of the dermis and subcutaneous tissue"],["Cervical spine","C1 to C7, the neck"],["chondr/o","cartilage"],["Closed fracture","bone broken, skin intact"],["Comminuted fracture","bone broken into several pieces"],["cost/o","rib"],["crani/o","skull"],["Dermis","middle skin layer: vessels, nerves, glands"],["Diaphysis","shaft of a long bone"],["Epidermis","outer skin layer"],["Epiphysis","end of a long bone"],["Extension","straightening a joint"],["Flexion","bending a joint"],["Greenstick fracture","bone bent and cracked on one side"],["hidr/o","sweat"],["kerat/o","hard, horny tissue (keratin)"],["Laminectomy","removing part of a vertebra to relieve pressure"],["Ligament","connects bone to bone"],["lip/o","fat"],["Lumbar spine","L1 to L5, the lower back"],["Macule","flat spot, color change only"],["melan/o","black, dark"],["Melanoma","cancer of the pigment cells"],["onych/o","nail"],["Open fracture","bone through the skin"],["Open treatment","surgeon opens the site to fix the bone"],["ORIF","open reduction and internal fixation"],["Osteoarthritis (OA)","wear of joint cartilage"],["Osteoporosis","thin, weak bones"],["Papule","small raised bump"],["Pathologic fracture","break caused by disease-weakened bone"],["Pronation","turning the palm down"],["Rheumatoid arthritis (RA)","autoimmune joint inflammation"],["ROM","range of motion"],["seb/o","oil (sebum)"],["7th character","last character of injury codes: A initial, D subsequent, S sequela"],["Subcutaneous tissue","fat layer under the dermis"],["Supination","turning the palm up"],["Tendon","connects muscle to bone"],["Thoracic spine","T1 to T12, the upper back"],["THA / TKA","total hip / total knee arthroplasty"],["trich/o","hair"],["Vesicle","small blister with clear fluid"],["vertebr/o, spondyl/o","vertebra"],["xer/o","dry"]
+];
+GL.sort((x,y)=>x[0].replace(/^-/,"").localeCompare(y[0].replace(/^-/,""),"en",{sensitivity:"base"}));
 
 /* progress: this browser only, with a copy code to move devices */
 const KEY="cpc-path-v1";let S={done:{},quiz:{},weekly:{}};
@@ -231,7 +370,7 @@ function home(){const done=L.filter(x=>S.done[x.id]).length,cw=curWeek(),days=Ma
 function week(w){if(!open(w)){view.innerHTML=`<h1 class="title">Week ${w}</h1><div class="lockbox"><b>Locked.</b> Finish the three Week ${w-1} sessions and score 80% or more on its weekly quiz first.</div><button class="btn" data-go="week-${w-1}">Go to Week ${w-1}</button>`;return}
  const info=WEEKS[w];if(!ls(w).length){view.innerHTML=`<h1 class="title">Week ${w}${info?": "+info[0]:""}</h1>${info?`<p class="lead">${info[1]}</p>`:""}<div class="card"><b>Unlocked.</b> This week's sessions are being prepared. Let Luis know you're ready for Week ${w}.</div>`;return}
  const all=ls(w).every(x=>S.done[x.id]),q=S.weekly["w"+w];
- view.innerHTML=`<header><p class="note">Week ${w} · suggested start ${fmt(wkDate(w))}</p><h1 class="title">${info[0]}</h1><p class="lead">${info[1]}</p></header>
+ view.innerHTML=`<header><p class="note">Week ${w} · 3 sessions + weekly quiz</p><h1 class="title">${info[0]}</h1><p class="lead">${info[1]}</p></header>
  <div class="list">${ls(w).map(x=>`<button class="item ${S.done[x.id]?"done":"cur"}" data-go="s-${x.id}"><span><h3>Session ${x.n}: ${x.title}</h3><p>${x.min} min · reading, quiz, flashcards</p></span><span class="stamp ${S.done[x.id]?"ok":"cur"}">${S.done[x.id]?"DONE":"TO DO"}</span></button>`).join("")}
  <button class="item ${q&&q.best>=.8?"done":all?"cur":"lock"}" data-go="${all?"quiz-"+w:"week-"+w}" ${all?"":"disabled"}><span><h3>Weekly quiz</h3><p>${WQ[w].length} questions · 80% opens Week ${w+1}${all?"":" · finish the three sessions first"}</p></span><span class="stamp ${q?(q.best>=.8?"ok":"lock"):"cur"}">${q?Math.round(q.best*100)+"%":"TO DO"}</span></button></div>`}
 
